@@ -28,7 +28,7 @@ function split(img,mask){
 }
 function resize(){if(!sourceW||!scene.clientWidth)return;const fit=Math.max(scene.clientWidth/sourceW,scene.clientHeight/sourceH);root.style.width=sourceW*fit+"px";root.style.height=sourceH*fit+"px"}
 function clear(){readySrc="";layers=[];root.replaceChildren();scene.classList.remove("has-depth")}
-function load(){const src=bg.getAttribute("src")||"",name=src.split("/").pop().split(".")[0];if(requested===src)return;requested=src;const token=++generation;clear();if(!masks[name]||reduced.matches)return;
+function load(){const src=bg.getAttribute("src")||"",name=src.split("/").pop().split(".")[0];if(requested===src){if(readySrc===src&&layers.length)scene.classList.add("has-depth");return;}requested=src;const token=++generation;clear();if(!masks[name]||reduced.matches)return;
  const image=new Image();image.onload=()=>{if(token!==generation||reduced.matches)return;try{const p=split(image,masks[name]);sourceW=p.w;sourceH=p.h;layers=p.outputs;root.replaceChildren(...layers);resize();readySrc=src;scene.classList.add("has-depth");paint(0,0);start()}catch(e){console.warn("Depth fallback",e);clear()}};image.onerror=()=>{if(token===generation)clear()};image.src=src}
 function paint(a,b,zoom=0){const strength=Math.max(.78,Math.min(1.2,scene.clientWidth/360)),scale=1.10+zoom;
  for(let i=0;i<layers.length;i++){const f=[4,17,34][i]*strength;layers[i].style.transform="translate3d("+(a*f).toFixed(2)+"px,"+(b*f*.58).toFixed(2)+"px,0) scale("+scale.toFixed(4)+")"}
