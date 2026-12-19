@@ -27,6 +27,6 @@ function setEnabled(on){enabled=!!on;save();if(enabled){requested="";blocked=fal
 window.CASTLE_AUDIO={enabled:()=>enabled,setEnabled};
 document.addEventListener("click",e=>{if(e.target.closest("#sound"))return;unlock()});document.addEventListener("keydown",unlock);
 new MutationObserver(sync).observe(shell,{attributes:true,attributeFilter:["data-phase"]});new MutationObserver(sync).observe(bg,{attributes:true,attributeFilter:["src"]});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){for(const a of players)a.pause()}else if(enabled){const a=pending?.player||current?.player;if(a)a.play().catch(()=>{blocked=true;say("Коснитесь экрана для запуска музыки")});else{requested="";sync()}}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stopFade();for(const a of players){a.pause();if(a!==current?.player&&a!==pending?.player)reset(a)}if(current)gain(current.player,volume)}else if(enabled){const a=pending?.player||current?.player;if(a)a.play().catch(()=>{blocked=true;say("Коснитесь экрана для запуска музыки")});else{requested="";sync()}}});
 soundButton.setAttribute("aria-pressed",String(enabled));soundButton.textContent=enabled?"Звук: вкл.":"Звук: выкл.";say(enabled?"Коснитесь экрана для запуска музыки":"Музыка выключена");
 })();
