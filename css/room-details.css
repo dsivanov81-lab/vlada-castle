@@ -16,7 +16,7 @@
 @keyframes secret-shine{0%,100%{opacity:.45;box-shadow:0 0 4px #ffe5a444}50%{opacity:1;box-shadow:0 0 14px #ffe5a488}}
 .secret-name{display:none;position:absolute;top:38px;left:50%;transform:translateX(-50%);width:max-content;max-width:110px;white-space:normal;line-height:1.15;font-size:11px;color:#fff4da;background:#253044e8;border:1px solid #bc9a67;padding:4px 6px;border-radius:6px;text-align:center;pointer-events:none}
 .shell[data-inspecting] .secret-name{display:block}
-.shell:not([data-inspecting]) .room-secret{pointer-events:none}
+.shell:not([data-inspecting]) .room-secret{pointer-events:auto}
 .room-inspect{position:absolute;z-index:7;left:50%;bottom:var(--bottom);transform:translateX(-50%);min-height:36px;border:1px solid #d6b781;background:#263145eb;border-radius:18px;color:#fff0d0;padding:7px 14px;font-size:12px;white-space:nowrap;box-shadow:0 2px 12px #15182555}
 .room-inspect-hint{position:absolute;z-index:6;top:calc(var(--top) + 155px);left:10px;right:10px;text-align:center;font-size:13px;text-shadow:0 1px 4px #000;background:#202b3b9e;border-radius:10px;margin:0;padding:7px 10px;color:#fff3d8;pointer-events:none}
 .shell[data-inspecting] .character,.shell[data-inspecting] #copy,.shell[data-inspecting] .actions{visibility:hidden;pointer-events:none}
