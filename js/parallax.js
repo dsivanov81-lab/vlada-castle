@@ -56,7 +56,7 @@ function split(img,mask){
  return {outputs,w,h};
 }
 function resize(){if(!sourceW||!scene.clientWidth)return;const fit=Math.max(scene.clientWidth/sourceW,scene.clientHeight/sourceH);root.style.width=sourceW*fit+"px";root.style.height=sourceH*fit+"px"}
-function clear(){readySrc="";layers=[];root.replaceChildren();scene.classList.remove("has-depth")}
+function clear(){readySrc="";layers=[];root.replaceChildren();scene.classList.remove("has-depth");x=y=tx=ty=0;last=0;}
 function load(){const src=bg.getAttribute("src")||"",name=src.split("/").pop().split(".")[0];if(requested===src){if(readySrc===src&&layers.length)scene.classList.add("has-depth");return;}requested=src;const token=++generation;clear();if(!masks[name]||reduced.matches)return;
  const image=new Image();image.onload=()=>{if(token!==generation||reduced.matches)return;try{const p=split(image,masks[name]);sourceW=p.w;sourceH=p.h;layers=p.outputs;root.replaceChildren(...layers);resize();readySrc=src;scene.classList.add("has-depth");paint(0,0);start()}catch(e){console.warn("Depth fallback",e);clear()}};image.onerror=()=>{if(token===generation)clear()};image.src=src}
 function paint(a,b,zoom=0){const strength=Math.max(.78,Math.min(1.1,scene.clientWidth/360)),outdoor=scene.classList.contains("home"),scale=1.045+zoom; a=clamp(a);b=clamp(b);
