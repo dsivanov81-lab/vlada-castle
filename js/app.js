@@ -53,10 +53,11 @@ function openLetter(sealed=false){
  const envelope=add("button","letter-envelope","");envelope.type="button";envelope.setAttribute("aria-label","Открыть запечатанный конверт");const seal=document.createElement("span");seal.className="letter-seal";seal.textContent="✦";envelope.append(seal);envelope.onclick=()=>{clickSound();state.secretLetterRead=true;save();openLetter(false)};
  add("p","letter-caption","Коснитесь печати, чтобы открыть письмо.");
  }else{add("h2","letter-title","Не для протокола");add("div","letter-ornament","✧");SECRET_LETTER.forEach((t,i)=>add("p",i===0?"letter-salutation":i===SECRET_LETTER.length-1?"letter-signature":"letter-text",t));const b=add("button","letter-done","Сохранить письмо");b.type="button";b.onclick=()=>{clickSound();letterDialog.close()}}
- if(!letterDialog.open)letterDialog.showModal();
+ if(!letterDialog.open){try{letterDialog.showModal()}catch(e){letterDialog.setAttribute("open","");letterDialog.classList.add("letter-fallback")}}
 }
 
-document.addEventListener("castle:secret",e=>{const s=e.detail,p=C.people[room];if(phase!=="room"||!s||s.room!==p.bg)return;clickSound();if(s.id==="throne:crest"&&state.secrets[s.id]){if(!state.secretLetterFound){state.secretLetterFound=true;note("Личное письмо от Рассказчика","За королевским гербом найден запечатанный конверт. Письмо хранится в летописи.")}openLetter(!state.secretLetterRead);return}response=s.reply;if(!Object.prototype.hasOwnProperty.call(state.secrets,s.id)){state.secrets[s.id]=true;note("Тайна замка: "+s.title,p.name+": "+s.reply)}render()});
+function discoverLetter(){if(!state.secretLetterFound){state.secretLetterFound=true;state.secrets["throne:crest"]=true;note("Личное письмо от Рассказчика","За королевским гербом найден запечатанный конверт. Письмо хранится в летописи.")}openLetter(!state.secretLetterRead)}
+document.addEventListener("castle:secret",e=>{const s=e.detail,p=C.people[room];if(phase!=="room"||!s||s.room!==p.bg)return;clickSound();const crest=s.room==="throne"&&(s.id==="throne:crest"||s.title==="Королевский герб");if(crest&&state.secrets["throne:crest"]){discoverLetter();return}response=s.reply;if(!Object.prototype.hasOwnProperty.call(state.secrets,s.id)){state.secrets[s.id]=true;note("Тайна замка: "+s.title,p.name+": "+s.reply)}render();if(crest){const b=document.createElement("button");b.type="button";b.className="letter-discover";b.textContent="Приподнять герб";b.onclick=()=>{clickSound();discoverLetter()};$("copy").append(b)}});
 
 function allOrders(i){return C.people[i].orders.concat(L.people[i].extra)}
 function enterRoom(){
