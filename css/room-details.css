@@ -23,3 +23,13 @@
 .shell[data-inspecting] .actions button{pointer-events:none}
 .shell[data-inspecting] .room-inspect{background:#65404c}
 @media(prefers-reduced-motion:reduce){.room-ambient{display:none}.secret-star{animation:none;opacity:1}}
+
+/* v0.9.1: clear entry point and a fallback for obscured or cropped hotspots */
+.shell[data-phase=room] .actions .inspect-action{background:#29384bed;color:#fff0cc;border:1px solid #d6b781}
+.shell:not([data-inspecting]) .room-inspect{display:none!important}
+.shell[data-inspecting] .room-inspect{bottom:var(--bottom)!important}
+.shell[data-inspecting] .secret-star{width:31px;height:31px;background:#49362edb;box-shadow:0 0 15px #ffe2a6;color:#fff1c5;opacity:1}
+.shell[data-inspecting] .secret-name{font-size:12px;background:#263145f5}
+.secret-tray{position:absolute;z-index:7;left:12px;right:12px;bottom:calc(var(--bottom) + 48px);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;pointer-events:auto}
+.secret-tray button{min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid #d1b27b;background:#29384bf2;color:#fff0d0;font-size:12px;box-shadow:0 2px 9px #0005}
+.build-mark{position:absolute;z-index:7;top:calc(var(--top) + 39px);left:12px;font:10px/1.2 system-ui,sans-serif;color:#fff1d5;text-shadow:0 1px 4px #000;pointer-events:none}
