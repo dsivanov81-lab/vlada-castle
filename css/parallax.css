@@ -22,3 +22,6 @@
 .shell[data-touring] .castle-tour{background:#4e3946f2}
 .castle-version{position:absolute;right:8px;bottom:calc(var(--bottom) + 2px);z-index:8;font:10px/1.3 system-ui,sans-serif;color:#fff;background:#172135a6;padding:3px 5px;border-radius:4px;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.depth-stack{display:none!important}.scene.has-depth .scene-bg{opacity:1}.parallax-near-snow{display:none!important}.parallax-veil{transition:none}}
+
+/* v1.2 — no hard matte edges; prevent motion from extending outside scene. */
+.depth-stack{overflow:visible}.depth-plane{image-rendering:auto;backface-visibility:hidden}
