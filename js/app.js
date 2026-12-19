@@ -1,20 +1,22 @@
 (()=>{"use strict";
 const C=window.COURT, M=window.ROYAL_MAIL, L=window.COURT_LIFE, $=id=>document.getElementById(id), key="vlada-castle-v1";
 let state={crowned:false,decree:null,log:[],mail:{},secrets:{}};try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s&&Array.isArray(s.log))state={...state,...s}}catch{}
+state.log=state.log.filter(e=>e&&typeof e.title==="string"&&typeof e.body==="string").slice(0,500);if(!Number.isInteger(state.decree)||!C.decrees[state.decree])state.decree=null;state.crowned=state.crowned===true;
 if(!state.mail||typeof state.mail!=="object"||Array.isArray(state.mail))state.mail={};
 if(!state.secrets||typeof state.secrets!=="object"||Array.isArray(state.secrets))state.secrets={};
+for(const e of M)if(Object.prototype.hasOwnProperty.call(state.mail,e.id)&&(!Number.isInteger(state.mail[e.id])||!e.choices[state.mail[e.id]]))delete state.mail[e.id];
 let mailResult=null;
 if(!state.life||typeof state.life!=="object"||Array.isArray(state.life))state.life={};
 for(const k of ["visits","orders","inbox","gifts","quests","greetings"])if(!state.life[k]||typeof state.life[k]!=="object"||Array.isArray(state.life[k]))state.life[k]={};
-const life=state.life;let visitGreeting="";
+const life=state.life;for(const q of L.quests)life.quests[q.id]=Math.min(q.steps.length,Math.max(0,Math.floor(Number(life.quests[q.id])||0)));for(const k of Object.keys(life.gifts))if(!life.gifts[k]||typeof life.gifts[k].title!=="string"||typeof life.gifts[k].body!=="string")delete life.gifts[k];let visitGreeting="";
 const pending=()=>M.filter(e=>!Object.prototype.hasOwnProperty.call(state.mail,e.id));
 let phase=state.crowned?"home":"arrival", oath=0, room=0, replay=false, response="", selected=null, sound=false, audio;
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
-function note(title,body){state.log.unshift({title,body,date:new Date().toLocaleDateString("ru-RU")});save()}
+function note(title,body){state.log.unshift({title,body,date:new Date().toLocaleDateString("ru-RU")});if(state.log.length>500)state.log.length=500;save()}
 function clickSound(){if(window.CASTLE_AUDIO?!window.CASTLE_AUDIO.enabled():!sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();const t=audio.currentTime;[523.25,783.99].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.08);g.gain.exponentialRampToValueAtTime(.045,t+i*.08+.025);g.gain.exponentialRampToValueAtTime(.0001,t+i*.08+.3);o.connect(g);g.connect(audio.destination);o.start(t+i*.08);o.stop(t+i*.08+.31)})}catch{}}
 function button(text,fn,primary=false){const b=document.createElement("button");b.type="button";b.className="action"+(primary?" primary":"");b.textContent=text;b.onclick=()=>{clickSound();fn()};$("actions").append(b)}
 function paragraph(text,cls=""){const p=document.createElement("p");p.className=cls;p.textContent=text;$("copy").append(p)}
-function scene(bg,person=null,crest=false,home=false){const el=$("scene");el.className="scene"+(home?" home":"");$("bg").src="assets/rooms/"+bg+".png";$("bg").alt=home?"Заснеженный замок Влады":"Интерьер замка";const c=$("person");c.hidden=!person;c.classList.toggle("hidden",!person);if(person){c.src="assets/characters/"+person.id+".png";c.alt=person.name}const cr=$("crest");cr.hidden=!crest;cr.classList.toggle("hidden",!crest);$("snow").classList.toggle("hidden",!home)}
+function scene(bg,person=null,crest=false,home=false){const el=$("scene");el.className="scene"+(home?" home":"");const src="assets/rooms/"+bg+".png";if($("bg").getAttribute("src")!==src)$("bg").src=src;$("bg").alt=home?"Заснеженный замок Влады":"Интерьер замка";const c=$("person");c.hidden=!person;c.classList.toggle("hidden",!person);if(person){const src="assets/characters/"+person.id+".png";if(c.getAttribute("src")!==src)c.src=src;c.alt=person.name}const cr=$("crest");cr.hidden=!crest;cr.classList.toggle("hidden",!crest);$("snow").classList.toggle("hidden",!home)}
 function head(k,t,sub=""){ document.querySelector(".shell").dataset.phase=phase; $("eyebrow").textContent=k;$("heading").textContent=t;$("sub").textContent=sub;$("sub").hidden=!sub;$("copy").replaceChildren();$("actions").replaceChildren();$("progress").textContent=({arrival:"I · Прибытие",letter:"II · Послание",document:"II · Грамота",oath:"III · Присяга "+(oath+1)+"/5",decree:"IV · Первый указ",seal:"IV · Утверждение",final:"V · Коронация"})[phase]||"";$("nav").hidden=!(state.crowned&&!replay);document.querySelectorAll(".nav button").forEach(b=>{b.setAttribute("aria-current",String(b.dataset.target===(phase==="room"?String(room):phase)));if(b.dataset.target==="mail"){const n=pending().length;b.textContent="✉ Почта"+(n?" · "+n:"");b.setAttribute("aria-label","Королевская почта, нерешённых дел: "+n)}})}
 function go(p){closeCourt();phase=p;response="";if(p==="room")enterRoom();if(p==="mail")mailResult=null;render();window.scrollTo({top:0,behavior:"instant"})}
 function render(){switch(phase){
@@ -66,13 +68,13 @@ function enterRoom(){
  let choices=greetings.map((_,i)=>i).filter(i=>i!==previous),g=count===1?0:choices[Math.floor(Math.random()*choices.length)];life.greetings[room]=g;
  visitGreeting=greetings[g];
  if(Number.isInteger(state.decree)&&C.decrees[state.decree]?.who===room&&count===1)visitGreeting+=" Ваш первый указ принят к исполнению.";
- const pending=Array.isArray(life.inbox[room])?life.inbox[room]:[];
+ const pending=Array.isArray(life.inbox[room])?life.inbox[room].filter(v=>v&&typeof v.text==="string"):[];
  if(pending.length){visitGreeting=pending.shift().text;life.inbox[room]=pending}
  else if(count>=3&&!life.gifts["mouse-"+room]){const [title,body]=info.gift;life.gifts["mouse-"+room]={title,body};visitGreeting="Ваше Величество, позвольте преподнести Вам подарок: "+title+". "+body;note("Подарок: "+title,body)}
  else if(count%4===0){const used=allOrders(room).filter((_,i)=>life.orders[room+":"+i]);if(used.length)visitGreeting+=" Помню Ваше распоряжение: «"+used[used.length-1][0]+"»."}
  save()
 }
-function executeOrder(i){const p=C.people[room],item=allOrders(room)[i];if(!item)return;const [order,reply]=item,k=room+":"+i;closeCourt();life.orders[k]=(Number(life.orders[k])||0)+1;for(const [from,index,to,text] of L.links){if(from!==room||index!==i)continue;const q=Array.isArray(life.inbox[to])?life.inbox[to]:[];if(!q.some(v=>v.text===text))q.push({text});life.inbox[to]=q.slice(-8)}response=reply;note(order,p.name+": "+reply);render()}
+function executeOrder(i){const p=C.people[room],item=allOrders(room)[i];if(!item)return;const [order,reply]=item,k=room+":"+i;closeCourt();life.orders[k]=(Number(life.orders[k])||0)+1;for(const [from,index,to,text] of L.links){if(from!==room||index!==i)continue;const q=Array.isArray(life.inbox[to])?life.inbox[to].filter(v=>v&&typeof v.text==="string"):[];if(!q.some(v=>v.text===text))q.push({text});life.inbox[to]=q.slice(-8)}response=reply;note(order,p.name+": "+reply);render()}
 let courtDialog;
 function closeCourt(){if(courtDialog?.open)courtDialog.close()}
 function openCourt(mode){
@@ -87,7 +89,7 @@ function openCourt(mode){
  if(mode==="orders"){text("К Вашим услугам, Ваше Величество!");allOrders(room).forEach(([label],i)=>add(label,()=>executeOrder(i)));text("Особые поручения","h3");}
  for(const q of L.quests){const step=Math.min(q.steps.length,Math.max(0,Number(life.quests[q.id])||0));const done=step===q.steps.length;const next=q.steps[step];text(q.title+" · "+step+"/"+q.steps.length,"h3");if(done){text("Завершено. "+q.ending);continue}text("Следующий шаг: "+C.people[next[0]].name);if(phase==="room"&&next[0]===room)add(next[1],()=>advanceQuest(q.id));else add("Отправиться: "+C.people[next[0]].room,()=>{room=next[0];go("room");openCourt("orders")})}
  if(mode==="collection"){text("Подарки · "+Object.keys(life.gifts).length+" из "+(L.people.length+L.quests.length),"h3");if(!Object.keys(life.gifts).length)text("Придворные готовят сюрпризы. Просто навещайте их, когда хочется.");for(const g of Object.values(life.gifts)){text(g.title,"h3");text(g.body)}}
- if(!courtDialog.open)courtDialog.showModal()
+ if(!courtDialog.open){try{courtDialog.showModal()}catch(e){courtDialog.setAttribute("open","");courtDialog.classList.add("court-fallback")}}
 }
 function advanceQuest(id){const q=L.quests.find(v=>v.id===id);if(!q)return;const step=Math.max(0,Number(life.quests[id])||0),next=q.steps[step];if(!next||next[0]!==room||phase!=="room")return;life.quests[id]=step+1;response=next[2];if(step+1===q.steps.length){life.gifts["quest-"+id]={title:q.reward,body:q.ending};response+=" "+q.ending;note("Подарок: "+q.reward,q.ending)}note(q.title+" · "+(step+1)+"/"+q.steps.length,C.people[room].name+": "+next[2]);closeCourt();render()}
 
