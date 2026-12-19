@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 1648" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="wood" x2="1" y2="1"><stop stop-color="#251f2b"/><stop offset=".48" stop-color="#5d4249"/><stop offset="1" stop-color="#352c3a"/></linearGradient><linearGradient id="snow" x2=".3" y2="1"><stop stop-color="#f7f0e8"/><stop offset=".65" stop-color="#d6d8e5"/><stop offset="1" stop-color="#8a90ae"/></linearGradient></defs>
+<g opacity=".86" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-50 218 Q12 116 39 49 T95 -38" stroke="url(#wood)" stroke-width="27"/>
+<path d="M6 111 Q47 83 112 63 Q160 47 204 5 M36 54 Q75 19 127 -10 M-3 153 Q29 151 65 123 L113 100 M91 69 Q121 73 153 59" stroke="url(#wood)" stroke-width="10"/>
+<path d="M-25 146 Q8 90 25 59 T70 -20 M9 101 Q54 73 108 55 T196 -2 M38 46 Q85 7 115 -7 M-2 145 Q32 142 61 115 L100 96" stroke="url(#snow)" stroke-width="8"/>
+<path d="M76 61 Q87 59 98 55 M129 48 L155 35 M51 111 L64 104" stroke="#f8eee4" stroke-width="3"/>
+<path d="M978 1404 Q920 1430 876 1512 Q845 1572 802 1680 M935 1465 Q895 1473 860 1460 L829 1446 M881 1501 Q844 1504 802 1537 M855 1560 Q904 1553 933 1515" stroke="url(#wood)" stroke-width="12"/>
+<path d="M952 1415 Q906 1441 873 1501 Q842 1560 807 1642 M924 1456 Q883 1462 834 1438 M873 1492 Q839 1498 803 1528 M864 1550 Q907 1542 927 1507" stroke="url(#snow)" stroke-width="8"/>
+</g><g fill="#7e4055" opacity=".8"><ellipse cx="107" cy="99" rx="5" ry="7"/><ellipse cx="116" cy="95" rx="5" ry="6"/><ellipse cx="155" cy="57" rx="4" ry="6"/><ellipse cx="825" cy="1443" rx="5" ry="7"/><ellipse cx="817" cy="1438" rx="4" ry="6"/></g></svg>
