@@ -47,3 +47,21 @@
 .shell[data-phase=home] .scene-title .sub{font-size:clamp(12px,3.4vw,14px);line-height:1.35;margin-top:6px}
 .shell[data-phase=home] .nav button[data-target=home]{display:none}
 @media(max-height:650px){.shell[data-phase=home] .scene-title{top:calc(var(--top) + 76px);padding:2px 0}.shell[data-phase=home] .scene-title .sub{margin-top:4px}.shell[data-phase=home] [data-room=bedchamber]{top:max(28%,145px)}.shell[data-phase=home] [data-room=guard-tower]{top:max(34%,168px)}}
+
+/* v0.5: royal correspondence, with decisions on a scrollable parchment. */
+.shell[data-phase=mail] .scene-title{top:calc(var(--top) + 85px)}
+.shell[data-phase=mail] .scene-title h1{font-size:clamp(21px,5vw,28px)}
+.shell[data-phase=mail] #copy{top:calc(var(--top) + 160px);bottom:calc(var(--bottom) + 112px);overflow:auto;pointer-events:auto;background:linear-gradient(115deg,#fff5df,#f0ddba);border:1px solid #bf9962;border-radius:13px;padding:18px 16px;box-shadow:0 6px 25px #0007;color:#52392e;scrollbar-width:thin;overscroll-behavior:contain}
+.shell[data-phase=mail] #copy h2{font-size:clamp(19px,5vw,25px);font-weight:normal;line-height:1.2;margin:12px 0;color:#673b3d}
+.shell[data-phase=mail] #copy p{margin:10px 0;font-size:15px;line-height:1.48}
+.mail-stamp{color:#885e48;font-size:10px;letter-spacing:.08em;border-bottom:1px solid #bfa179;padding-bottom:8px}
+.shell[data-phase=mail] #copy .mail-letter{font-style:italic}
+.shell[data-phase=mail] #copy .mail-sign{text-align:right;font-size:12px;color:#845c48}
+.mail-choices{display:grid;gap:8px;margin-top:14px}
+.mail-choices .action{background:#fff7e5;border-color:#b99a6c;min-height:44px;font-size:14px;text-align:left}
+.shell[data-phase=mail] #copy .mail-result{border-top:1px solid #bfa179;padding-top:13px}
+.shell[data-phase=mail] #copy .mail-order{color:#783e40;font-weight:bold}
+.shell[data-phase=mail] .actions{grid-template-columns:1fr}
+.nav{max-width:calc(100% - 24px);gap:5px}
+.nav button{white-space:nowrap;padding:7px 10px;font-size:12px}
+@media(max-height:650px){.shell[data-phase=mail] .scene-title{top:calc(var(--top) + 76px)}.shell[data-phase=mail] #copy{top:calc(var(--top) + 142px);bottom:calc(var(--bottom) + 94px);padding:13px}.shell[data-phase=mail] #copy p{font-size:14px}.mail-choices .action{min-height:40px}}
