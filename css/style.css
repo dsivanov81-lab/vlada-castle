@@ -14,3 +14,28 @@
 @media(min-width:700px){body{background:radial-gradient(ellipse,#39445b,#111929 70%)}.shell{max-width: min(100vw, calc(100dvh * .75));box-shadow:0 0 80px #0008}.speech{font-size:16px}.scene-title h1{font-size:26px}.action{font-size:15px}}
 @media(max-height:650px){.shell[data-phase=room] .scene-title,.shell[data-phase=home] .scene-title,.shell[data-phase=journal] .scene-title{top:calc(var(--top) + 77px)}.shell[data-phase=home] #copy{top:calc(var(--top) + 104px)}.shell[data-phase=room] #copy{top:24%}.shell[data-phase=room] #copy,.shell[data-phase=oath] #copy,.shell[data-phase=letter] #copy,.shell[data-phase=seal] #copy{padding:9px 10px;font-size:13px;max-height:35%;overflow:auto}.speech{font-size:14px}.character{height:50%;bottom:22%}.action{min-height:36px;padding:7px 9px}.shell[data-phase=decree] .action{min-height:34px;padding:6px 8px}.shell[data-phase=decree] .crest{height:22%}.shell[data-phase=decree] #copy{top:37%;font-size:13px}.shell[data-phase=final] #copy{top:49%;padding:8px}.shell[data-phase=final] .crest{height:28%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.snow{display:none}}
+/* v0.3: reserve independent portrait and dialogue lanes on every speaking scene. */
+.shell:is([data-phase=room],[data-phase=oath],[data-phase=letter],[data-phase=seal]) .character{
+ left:26%;width:49%;height:59%;bottom:17%;object-position:center bottom;
+}
+.shell:is([data-phase=room],[data-phase=oath],[data-phase=letter],[data-phase=seal]) #copy{
+ left:54%;right:3%;width:auto;max-width:none;top:24%;padding:11px 10px;
+ border-radius:15px 15px 15px 4px;max-height:54%;overflow:visible;
+}
+.shell[data-phase=room] #copy{top:max(29%,calc(var(--top) + 153px));max-height:43%}
+.shell:is([data-phase=room],[data-phase=oath],[data-phase=letter],[data-phase=seal]) #copy .speech{
+ font-size:clamp(13px,3.6vw,16px);line-height:1.38;overflow-wrap:break-word;
+ max-height:34dvh;overflow-y:auto;overscroll-behavior:contain;
+}
+.shell:is([data-phase=room],[data-phase=oath],[data-phase=letter],[data-phase=seal]) #copy:after{
+ bottom:auto;top:70%;left:-11px;width:12px;height:17px;
+ clip-path:polygon(100% 0,0 100%,100% 75%);
+}
+.shell[data-phase=seal] #copy .speech{max-height:23dvh}
+@media(max-height:650px){
+ .shell:is([data-phase=room],[data-phase=oath],[data-phase=letter],[data-phase=seal]) .character{height:55%;bottom:20%}
+ .shell:is([data-phase=room],[data-phase=oath],[data-phase=letter],[data-phase=seal]) #copy{top:25%;padding:9px 8px}
+ .shell[data-phase=room] #copy{top:max(29%,calc(var(--top) + 140px))}
+ .shell:is([data-phase=room],[data-phase=oath],[data-phase=letter],[data-phase=seal]) #copy .speech{font-size:13px;line-height:1.32;max-height:28dvh}
+ .shell[data-phase=seal] #copy .speech{max-height:20dvh}
+}
