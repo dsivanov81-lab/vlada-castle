@@ -39,3 +39,11 @@
  .shell:is([data-phase=room],[data-phase=oath],[data-phase=letter],[data-phase=seal]) #copy .speech{font-size:13px;line-height:1.32;max-height:28dvh}
  .shell[data-phase=seal] #copy .speech{max-height:20dvh}
 }
+
+/* v0.4: one flowing title block on castle map, no overlapping absolute text. */
+.shell[data-phase=home] #copy{display:none}
+.shell[data-phase=home] .scene-title{top:calc(var(--top) + 84px);left:14px;right:14px;padding:5px 0}
+.shell[data-phase=home] .scene-title h1{font-size:clamp(17px,5vw,21px);line-height:1.2;margin:0}
+.shell[data-phase=home] .scene-title .sub{font-size:clamp(12px,3.4vw,14px);line-height:1.35;margin-top:6px}
+.shell[data-phase=home] .nav button[data-target=home]{display:none}
+@media(max-height:650px){.shell[data-phase=home] .scene-title{top:calc(var(--top) + 76px);padding:2px 0}.shell[data-phase=home] .scene-title .sub{margin-top:4px}.shell[data-phase=home] [data-room=bedchamber]{top:max(28%,145px)}.shell[data-phase=home] [data-room=guard-tower]{top:max(34%,168px)}}
