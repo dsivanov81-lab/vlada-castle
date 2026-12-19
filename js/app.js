@@ -1,7 +1,8 @@
 (()=>{"use strict";
 const C=window.COURT, M=window.ROYAL_MAIL, $=id=>document.getElementById(id), key="vlada-castle-v1";
-let state={crowned:false,decree:null,log:[],mail:{}};try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s&&Array.isArray(s.log))state={...state,...s}}catch{}
+let state={crowned:false,decree:null,log:[],mail:{},secrets:{}};try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s&&Array.isArray(s.log))state={...state,...s}}catch{}
 if(!state.mail||typeof state.mail!=="object"||Array.isArray(state.mail))state.mail={};
+if(!state.secrets||typeof state.secrets!=="object"||Array.isArray(state.secrets))state.secrets={};
 let mailResult=null;
 const pending=()=>M.filter(e=>!Object.prototype.hasOwnProperty.call(state.mail,e.id));
 let phase=state.crowned?"home":"arrival", oath=0, room=0, replay=false, response="", selected=null, sound=false, audio;
@@ -35,6 +36,7 @@ case "mail":{
  break}
 case "journal":scene("throne",null,true);head("Королевский архив","Летопись королевства");if(!state.log.length)paragraph("Летопись пока чиста.");else{const ul=document.createElement("ul");ul.className="entries";state.log.forEach(e=>{const li=document.createElement("li"),s=document.createElement("small"),b=document.createElement("strong"),p=document.createElement("p");s.textContent=e.date;b.textContent=e.title;p.textContent=e.body;li.append(s,b,p);ul.append(li)});$("copy").append(ul)}button("Повторить церемонию коронации",()=>{replay=true;selected=null;oath=0;go("arrival")});button("Вернуться к замку",()=>go("home"),true);break;
 }}
+document.addEventListener("castle:secret",e=>{const s=e.detail,p=C.people[room];if(phase!=="room"||!s||s.room!==p.bg)return;clickSound();response=s.reply;if(!Object.prototype.hasOwnProperty.call(state.secrets,s.id)){state.secrets[s.id]=true;note("Тайна замка: "+s.title,p.name+": "+s.reply)}render()});
 const nav=$("nav");[["home","⌂ Замок"],["mail","✉ Почта"],["journal","✦ Летопись"]].forEach(([id,name])=>{const b=document.createElement("button");b.textContent=name;b.dataset.target=id;b.onclick=()=>{clickSound();if(id==="home"||id==="journal"||id==="mail")go(id);else{room=Number(id);go("room")}};nav.append(b)});
 for(let i=0;i<26;i++){const f=document.createElement("span");f.className="flake";f.textContent=i%3?"·":"❄";f.style.left=((i*37)%100)+"%";f.style.fontSize=(8+i%9)+"px";f.style.animationDuration=(6+i%7)+"s";f.style.animationDelay=(-i*.83)+"s";$("snow").append(f)}
 $("sound").onclick=()=>{sound=!sound;$("sound").textContent=sound?"Звук: вкл.":"Звук: выкл.";$("sound").setAttribute("aria-pressed",String(sound));clickSound()};render();
