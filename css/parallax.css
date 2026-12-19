@@ -17,3 +17,19 @@
 @keyframes passBranches {from{transform:scale(1.065);opacity:.8}to{transform:scale(2.4);opacity:0}}
 @keyframes passSnow {from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
 @media(prefers-reduced-motion:reduce){.scene.home .scene-bg,.parallax-foreground img,.scene.home .snow,.parallax-near-snow{transform:none!important;will-change:auto!important}.parallax-near-snow{display:none!important}.parallax-veil{transition:none}}
+
+/* v0.7: a clearly visible camera tour, separate depth planes and touch drag. */
+.scene.home{touch-action:none}
+.scene.home .scene-bg{transform:translate3d(var(--far-x,0px),var(--far-y,0px),0) scale(var(--camera-scale,1.055))}
+.scene.home .parallax-foreground img{transform:translate3d(var(--near-x,0px),var(--near-y,0px),0) scale(1.16);opacity:.94}
+.scene.home .snow{transform:translate3d(var(--mid-x,0px),var(--mid-y,0px),0)}
+.parallax-near-snow{transform:translate3d(var(--near-x,0px),var(--near-y,0px),0)}
+.parallax-near-snow .flake{opacity:.75;filter:blur(.65px)}
+.castle-tour{position:absolute;z-index:7;bottom:calc(var(--bottom) + 2px);left:50%;transform:translateX(-50%);padding:9px 16px;min-height:38px;white-space:nowrap;border:1px solid #e1c08b;background:#273449eb;color:#fff0cf;border-radius:20px;box-shadow:0 2px 12px #15182566;font-size:12px}
+.castle-tour:focus-visible{outline-offset:3px}
+.shell[data-entering] .castle-tour{opacity:0;pointer-events:none}
+.shell[data-touring] .actions,.shell[data-touring] .scene-title,.shell[data-touring] #copy,.shell[data-touring] .nav,.shell[data-touring] .mast{opacity:0;pointer-events:none;transition:opacity .25s ease}
+.shell[data-touring] .actions button,.shell[data-touring] .nav button,.shell[data-touring] .mast button{pointer-events:none}
+.shell[data-touring] .castle-tour{background:#4e3946f2}
+.castle-version{position:absolute;right:8px;bottom:calc(var(--bottom) + 2px);z-index:8;font:10px/1.3 system-ui,sans-serif;color:#fff;background:#172135a6;padding:3px 5px;border-radius:4px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.scene.home .scene-bg,.scene.home .parallax-foreground img{transform:none!important}}
